@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꿀팁 공유하기 - Travelflix</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #141414;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .share-container {
+            background: #181818;
+            padding: 3rem;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="share-container modal-content" style="box-shadow: none; transform: none; padding: 0;">
+        <h2 class="modal-title">꿀팁 대방출</h2>
+        <p class="modal-desc">나만 아는 여행 정보, 일정, 숨겨진 맛집을 다른 여행자들과 공유해주세요!</p>
+        <form id="share-tip-form">
+            <input type="text" id="tip-location" class="modal-input" placeholder="여행지 (예: 파리, 방콕...)" value="방콕 (Bangkok)" required autocomplete="off">
+            <textarea id="tip-info" class="modal-textarea" rows="4" placeholder="나만의 특별한 여행 정보, 꿀팁을 적어주세요.">짜뚜짝 주말 시장은 아침 일찍(9시경) 가셔야 덜 덥고 쾌적하게 흥정하기도 좋아요! 
+방콕 왕궁 입장 시에는 반바지나 민소매가 엄격하게 금지되니, 얇고 시원한 '코끼리 바지'를 미리 준비해 가시면 최고입니다 🐘</textarea>
+            <textarea id="tip-itinerary" class="modal-textarea" rows="4" placeholder="추천하는 핵심 일정을 공유해주세요.">✨ 1일차: 숙소 도착 -> 카오산 로드에서 길거리 팟타이 부수기 & 길거리 발 마사지 
+✨ 2일차: 왓 아룬 새벽사원 방문 후 인생샷 -> 시원한 룸피니 공원 산책 -> 럭셔리 아이콘시암 야경
+✨ 3일차: 짜뚜짝 시장 쇼핑 싹쓸이 -> 가성비 좋은 무카타(태국식 고기 뷔페) 먹방 🥩</textarea>
+            <textarea id="tip-restaurant" class="modal-textarea" rows="4" placeholder="절대 실패하지 않는 찐 맛집은 어디인가요?">팟타이는 유명한 고급 프랜차이즈보다, 람부뜨리 거리 안쪽 길거리 포장마차가 찐으로 맛있습니다. 
+가격도 50바트(약 2천원)밖에 안 해요! 땅콩 가루와 칠리 가루를 팍팍 뿌려 드시는 걸 강추합니다 🍜</textarea>
+            <button type="submit" class="modal-btn">공유하기</button>
+            <button type="button" class="modal-btn" style="background:#333; margin-top:0.5rem;" onclick="window.close()">닫기</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('share-tip-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('소중한 정보가 공유되었습니다. 감사합니다!');
+            window.close();
+        });
+        
+        // Populate location if passed via query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        if(urlParams.has('location')) {
+            document.getElementById('tip-location').value = urlParams.get('location');
+        }
+    </script>
+</body>
+</html>

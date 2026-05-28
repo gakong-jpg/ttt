@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travelflix - 세계 여행지 소개</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- board.html 미리 로드 (클릭 시 버퍼링 제거) -->
+    <link rel="prefetch" href="board.html">
+    <style>
+        body.page-fade-out { animation: pageFadeOutMain 0.25s ease forwards; pointer-events: none; }
+        @keyframes pageFadeOutMain { to { opacity: 0; } }
+    </style>
+</head>
+<body>
+    <!-- Intro Overlay -->
+    <div id="intro-overlay">
+        <div class="intro-rays"></div>
+        <div class="netflix-t-logo">
+            <div class="t-bar-top"></div>
+            <div class="t-bar-vertical"></div>
+            <div class="t-glare"></div>
+        </div>
+    </div>
+
+    <!-- Profile Selection Screen -->
+    <div id="profile-selection" class="profile-layer">
+        <div class="profile-container">
+            <h1 class="profile-title">Travelflix를 시청할 프로필을 선택하세요.</h1>
+            <ul class="profile-list">
+                <li class="profile-item" onclick="selectProfile('여행자')">
+                    <div class="profile-avatar bg-traveler"></div>
+                    <span class="profile-name">여행자</span>
+                </li>
+                <li class="profile-item" onclick="selectProfile('모험가')">
+                    <div class="profile-avatar bg-adventurer"></div>
+                    <span class="profile-name">모험가</span>
+                </li>
+                <li class="profile-item" onclick="selectProfile('탐험가')">
+                    <div class="profile-avatar bg-explorer"></div>
+                    <span class="profile-name">탐험가</span>
+                </li>
+                <li class="profile-item" onclick="selectProfile('방랑자')">
+                    <div class="profile-avatar bg-wanderer"></div>
+                    <span class="profile-name">방랑자</span>
+                </li>
+            </ul>
+            <button class="profile-manage-btn">프로필 관리</button>
+        </div>
+    </div>
+    <nav id="navbar">
+        <div class="nav-left">
+            <h1 class="logo" id="home-logo">TRAVELFLIX</h1>
+            <ul class="nav-links">
+                <li><a href="#" class="filter-btn active" data-target="all">홈</a></li>
+                <li><a href="#" class="filter-btn" data-target="asia">아시아</a></li>
+                <li><a href="#" class="filter-btn" data-target="se-asia">동남아</a></li>
+                <li><a href="#" class="filter-btn" data-target="europe">유럽</a></li>
+                <li><a href="board.html">게시판</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <div class="nav-right" id="profile-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="profile-icon">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88C7.55 15.8 9.68 15 12 15s4.45.8 6.14 2.12C16.43 19.18 14.03 20 12 20z"/>
+                </svg>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero" style="background-image: linear-gradient(to top, var(--background-color), transparent), url('메인사진.jfif');">
+        <div class="video-background">
+            <video id="bg-video" autoplay loop muted playsinline>
+                <source src="bg_video.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">어디든지, 언제든지 떠나자</h2>
+            <p class="hero-subtitle">LET'S GO ANYWHERE, ANYTIME</p>
+            <div class="top-10-wrapper">
+                <div class="top-10-box">TOP<br>10</div>
+                <span class="top-10-text">오늘 여행지 순위 1위</span>
+            </div>
+            <p class="hero-description">가장 빛나는 시기, 고민만 하다가 가장 아름다운 풍경을 놓치지 마세요. 주저하고 있다면 지금 당장 짐을 챙겨 떠나야 합니다. 넓은 세상이 당신의 가슴 뛰는 청춘을 기다리고 있습니다!</p>
+            <div class="hero-buttons">
+                <button class="btn btn-play">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon"><path d="M4 2.69127C4 1.93067 4.81547 1.44851 5.48192 1.81506L22.4069 11.1238C23.0977 11.5037 23.0977 12.4963 22.4069 12.8762L5.48192 22.1849C4.81546 22.5515 4 22.0693 4 21.3087V2.69127Z"/></svg>
+                    재생
+                </button>
+                <button class="btn btn-info">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+                    상세 정보
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="row">
+            <h3 class="row-title" id="category-title">가장 인기 있는 여행지</h3>
+            <div class="row-posters" id="main-grid">
+                <div class="poster-container" data-category="asia se-asia">
+                    <div class="poster-wrapper">
+                        <img src="방콕.jpeg" alt="방콕" class="poster">
+                        <div class="netflix-top-10-sticker">
+                            <span class="n-top">TOP</span>
+                            <span class="n-10">10</span>
+                        </div>
+                    </div>
+                    <div class="poster-info"><p class="poster-name">방콕</p></div>
+                </div>
+                <div class="poster-container" data-category="asia se-asia">
+                    <div class="poster-wrapper">
+                        <img src="싱가포르.JPG" alt="싱가포르" class="poster">
+                    </div>
+                    <div class="poster-info"><p class="poster-name">싱가포르</p></div>
+                </div>
+                <div class="poster-container" data-category="europe">
+                    <div class="poster-wrapper">
+                        <img src="이탈리아.jpg" alt="이탈리아" class="poster">
+                        <div class="badge">추천</div>
+                    </div>
+                    <div class="poster-info"><p class="poster-name">이탈리아</p></div>
+                </div>
+                <div class="poster-container" data-category="asia">
+                    <div class="poster-wrapper">
+                        <img src="일본.jpeg" alt="일본" class="poster">
+                    </div>
+                    <div class="poster-info"><p class="poster-name">일본</p></div>
+                </div>
+                <div class="poster-container" data-category="asia">
+                    <div class="poster-wrapper">
+                        <img src="제주도.jpeg" alt="제주도" class="poster">
+                        <div class="badge">NEW</div>
+                    </div>
+                    <div class="poster-info"><p class="poster-name">제주도</p></div>
+                </div>
+                <div class="poster-container" data-category="asia">
+                    <div class="poster-wrapper">
+                        <img src="중국.JPG" alt="중국" class="poster">
+                    </div>
+                    <div class="poster-info"><p class="poster-name">중국</p></div>
+                </div>
+                <div class="poster-container" data-category="asia se-asia">
+                    <div class="poster-wrapper">
+                        <img src="코타키나발루.jpeg" alt="코타키나발루" class="poster">
+                    </div>
+                    <div class="poster-info"><p class="poster-name">코타키나발루</p></div>
+                </div>
+                <div class="poster-container" data-category="asia">
+                    <div class="poster-wrapper">
+                        <img src="홍콩.JPG" alt="홍콩" class="poster">
+                    </div>
+                    <div class="poster-info"><p class="poster-name">홍콩</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication & Contact Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <!-- Step 1: Login Form -->
+        <div class="modal-content" id="login-modal">
+            <button class="modal-close" id="close-login">&times;</button>
+            <h2 class="modal-title">로그인</h2>
+            <p class="modal-desc">운영자와 소통하려면 계속해서 로그인하세요.</p>
+            <form id="login-form">
+                <input type="text" id="login-name" class="modal-input" placeholder="이름 (예: 홍길동)" required autocomplete="name">
+                <input type="email" id="login-email" class="modal-input" placeholder="이메일 주소" required autocomplete="email">
+                <button type="submit" class="modal-btn">다음</button>
+            </form>
+        </div>
+
+        <!-- Step 2: Contact Form -->
+        <div class="modal-content" id="contact-modal" style="display: none;">
+            <button class="modal-close" id="close-contact">&times;</button>
+            <h2 class="modal-title" style="font-size: 1.5rem;"><span id="user-greeting">고객</span>님, 환영합니다!</h2>
+            <p class="modal-desc">다음 여행지에 대한 추천이나 트레블릭스 운영자에게 보낼 메시지를 자유롭게 작성해주세요.</p>
+            <form id="contact-form">
+                <textarea id="contact-msg" class="modal-textarea" rows="5" placeholder="운영자에게 보낼 메시지..." required></textarea>
+                <button type="submit" class="modal-btn">메시지 전송하기</button>
+            </form>
+            <p class="modal-footer">수신: gakong@dongyang.ac.kr</p>
+        </div>
+    </div>
+
+    <!-- Country Detail Modal -->
+    <div class="modal-overlay" id="detail-overlay">
+        <div class="modal-content detail-modal" id="detail-modal" style="padding: 0; max-width: 700px; overflow-y: auto; max-height: 90vh; background: #181818; transform: translateY(50px);">
+            <button class="modal-close" id="close-detail" style="z-index: 10; text-shadow: 0 2px 4px rgba(0,0,0,0.8); top: 20px; right: 25px;">&times;</button>
+            <div class="detail-header" style="position: relative; height: 300px; flex-shrink: 0;">
+                <img id="detail-img" src="" alt="cover" style="width: 100%; height: 100%; object-fit: cover;">
+                <div class="detail-gradient" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 60%; background: linear-gradient(to top, #181818 0%, transparent 100%);"></div>
+                <h2 id="detail-title" class="modal-title" style="position: absolute; bottom: 20px; left: 30px; font-size: 3rem; text-shadow: 2px 2px 8px rgba(0,0,0,1);">타이틀</h2>
+            </div>
+            <div class="detail-body" style="padding: 10px 40px 40px 40px;">
+
+                <!-- 환율 섹션 -->
+                <div id="exchange-section" style="margin-bottom: 28px; background:#1f1f1f; border-radius:10px; padding:18px 20px;">
+                    <h4 style="color:#E50914; margin:0 0 12px 0; font-size:1.1rem; display:flex; align-items:center; gap:8px;">
+                        💱 현재 환율 <span style="font-size:0.75rem; color:#888; font-weight:400;">(실시간 기준, 1 KRW)</span>
+                    </h4>
+                    <div id="exchange-rate-display" style="color:#ccc; font-size:1rem;">
+                        <span id="exchange-loading" style="color:#888;">환율 불러오는 중...</span>
+                        <div id="exchange-rates" style="display:none; display:flex; flex-wrap:wrap; gap:12px;"></div>
+                    </div>
+                </div>
+
+                <!-- 꿀팁 섹션 -->
+                <h4 style="color: white; margin-bottom: 15px; font-size: 1.3rem;">✨ 필수 여행 꿀팁</h4>
+                <p id="detail-tip" style="color: #ccc; line-height: 1.8; font-size: 1.05rem; margin-bottom: 28px;">여기에 꿀팁 내용이 표시됩니다.</p>
+
+                <!-- 추천 맛집 섹션 -->
+                <h4 style="color: white; margin-bottom: 14px; font-size: 1.3rem;">🍽️ 현지인 추천 맛집</h4>
+                <div id="restaurant-list" style="display:flex; flex-direction:column; gap:12px; margin-bottom:28px;"></div>
+
+                <button id="share-tip-btn" class="btn btn-play" style="width: auto; display: inline-flex; padding: 0.5rem 1.5rem; font-size: 1.1rem;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    꿀팁 대방출
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Travelflix. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
